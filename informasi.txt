@@ -1,0 +1,39 @@
+[STORE_IDENTITY]
+store_name: Slimmy All In One
+tagline: Solusi Digital Terintegrasi, Satu Pintu.
+description: Slimmy All In One adalah platform penyedia layanan digital dan teknis yang dirancang untuk memenuhi kebutuhan harianmu. Mulai dari pengembangan web/aplikasi, tools software, hingga bantuan teknis offline. Kami menjamin kualitas, kecepatan, dan kepuasan pengguna.
+
+[CATEGORIES]
+1. Web & App Development
+   - Jasa Pembuatan Website (Custom/CMS)
+   - Jasa Build APK Android (Custom Request / Cross-Platform Non-Native)
+   - Jasa Fix Kodingan / Debugging Web
+   - Joki Tugas Pemrograman Web
+   - Hosting Server Pribadi (High Performance)
+
+2. Digital Assets & Tools
+   - Source Code Website
+   - Key Software (Android Multi-Tool / Flasher)
+   - Android Tweaking Tools (Premium)
+
+3. Gaming Hub
+   - Top-Up Game (MLBB, Free Fire, PUBG)
+   - Jasa Joki Game (MLBB & Free Fire - Safe & Fast)
+
+4. Offline Services (Local Area Only)
+   - Jasa Install Ulang Windows
+   - Jasa Servis Ringan HP Android
+
+[WORKFLOW_INFO]
+- Web & App Development: Konsultasi/Requirement -> Quotation -> Pengerjaan -> Testing/Revisi -> Final Deliverable.
+- Digital Services: Konsultasi via chat -> Deal -> Pengerjaan -> Serah terima source code/deployment.
+- Top-Up & Keys: Order via web -> Pembayaran -> Kirim via sistem/otomatis.
+- Joki Game: Konsultasi -> Login aman -> Pengerjaan -> Konfirmasi selesai.
+- Offline Services: Janji temu (booking) -> Kunjungan/Drop-off -> Pengerjaan -> Selesai.
+
+[FOOTER_INFO]
+contact_email: contact@slimmy.store
+whatsapp: 6285248062410
+address: Palangka Raya, Kalimantan Tengah
+social_media: Telegram @slimmystore
+terms_condition: Semua transaksi bersifat final. Layanan joki game dan pengerjaan web/app dilakukan secara profesional.

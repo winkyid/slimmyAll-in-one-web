@@ -1,0 +1,136 @@
+================================================================================
+PRODUCT REQUIREMENT DOCUMENT (PRD) - SLIMMY ALL IN ONE
+================================================================================
+File Name   : prd.txt
+Project Name: Slimmy All in One
+Framework   : CodeIgniter 4 (CI4)
+Database    : MySQL
+UI/UX Style : Linear.app Inspired (Absolute Dark Mode & Premium Typography)
+Environment : macOS 15 (PHP, Brew Managed Stack)
+================================================================================
+
+1. PENDAHULUAN & TUJUAN PROJEK
+--------------------------------------------------------------------------------
+Slimmy All in One adalah platform E-Commerce / Digital Studio multi-fungsi yang
+menyediakan berbagai macam produk digital, aset digital, jasa kustom, hingga
+layanan teknis offline lokal. Tantangan utama sistem ini adalah mengelola
+berbagai jenis layanan yang sangat beragam ("random") namun tetap tersusun secara
+sistematis, elegan, dan rapi dalam satu basis data terintegrasi.
+
+Dokumen ini berfungsi sebagai panduan mutlak bagi implementasi backend CI4 dan
+frontend UI agar seluruh fitur CRUD, sistem autentikasi, dan routing berjalan
+100% fungsional tanpa adanya halaman error 404 atau komponen dummy yang rusak.
+
+2. LINGKUNGAN PENGEMBANGAN (DEVELOPMENT ENVIRONMENT)
+--------------------------------------------------------------------------------
+- Sistem Operasi     : macOS 15 (Sequoia)
+- Paket Manager     : Homebrew (Brew) untuk manajemen PHP dan ekstensi terkait.
+- Server Lokal       : PHP Native CLI (php spark serve) atau Apache/Nginx lokal.
+- Database Engine    : MySQL 8.x
+- Aturan Kebersihan  : DILARANG membuat catatan Markdown (.md) tambahan di root
+                       directory projek demi menjaga kerapian struktur folder.
+
+3. ARSITEKTUR INFORMASI & KATEGORISASI PRODUK
+--------------------------------------------------------------------------------
+Sistem CRUD wajib mendukung manajemen dinamis untuk kategori dan sub-kategori.
+Daftar layanan awal yang wajib diakomodasi meliputi:
+
+Kategori 1: Web & App Development
+  - Jasa Pembuatan Website (Custom / CMS)
+  - Jasa Build APK Android (Custom Request / Cross-Platform Non-Native)
+  - Jasa Fix Kodingan / Debugging Web
+  - Joki Tugas Pemrograman Web
+  - Jasa Hosting Server Murah (Server Fisik Pribadi / Non-Reseller)
+
+Kategori 2: Digital Assets & Tools
+  - Source Code Website (Siap Pakai)
+  - Key Software Profesional (Android Multi-Tool / Flasher)
+  - Tools Oprek Android (Premium / Khusus)
+
+Kategori 3: Gaming Hub
+  - Top-Up Diamond Game (MLBB, Free Fire, PUBG)
+  - Jasa Joki Game Kompetitif (MLBB & Free Fire - Fokus Keamanan & Kecepatan)
+
+Kategori 4: Offline Services (Khusus Satu Area Domisili / Layanan Lokal)
+  - Jasa Install Ulang Windows (Laptop/PC)
+  - Jasa Perbaikan Ringan HP Android
+
+4. KETENTUAN FITUR & FUNGSIONALITAS BACKEND (CI4)
+--------------------------------------------------------------------------------
+A. Sistem CRUD & Kontrol Penuh Admin
+   - Admin wajib memiliki kontrol 100% mutlak atas data platform.
+   - Admin dapat menambah kategori baru secara dinamis langsung dari dashboard, 
+     serta memasukkan produk/jasa baru di luar daftar kategori awal di atas.
+   - Sistem navigasi sidebar admin harus mendukung struktur bersarang (nested) 
+     hingga tingkat sub-navigasi / dropdown tanpa merusak tata letak layout.
+
+B. Sistem Autentikasi "S-Account" (Wajib untuk Checkout)
+   - Seluruh transaksi pembelian atau booking jasa mewajibkan user untuk login.
+   - Pendaftaran akun menggunakan format internal khusus: "S-Account".
+   - Pada UI Form Registrasi, input email hanya berupa kolom teks biasa untuk
+     mengisi *prefix* nama pengguna (bagian depan).
+   - Domain "@scount.com" sudah terformat secara permanen di kanan kolom input, 
+     dan sistem backend akan otomatis menggabungkannya sebelum disimpan ke DB.
+   - Alur Verifikasi OTP (Tujuan Pengujian Tugas):
+     Saat user mendaftar, sistem akan memicu pengiriman OTP buatan. UI wajib 
+     membuka sebuah TAB BARU di browser secara otomatis. Tab baru ini mengarah 
+     ke halaman simulator OTP internal web itu sendiri yang menampilkan kode 
+     akses sementara untuk disalin kembali oleh user ke form verifikasi utama.
+
+C. Manajemen Halaman & Penanganan Error 404
+   - Tidak boleh ada halaman detail produk yang mengembalikan respon 404.
+   - Setiap produk/jasa yang dibuat via CRUD admin harus otomatis menghasilkan
+     slug routing valid di CI4.
+   - Sistem Autentikasi Admin harus diaktifkan (tidak boleh ada bypass tanpa
+     akun admin resmi yang terdaftar di database).
+
+5. PANDUAN UI/UX (ESTETIKA LINEAR.APP)
+--------------------------------------------------------------------------------
+- Tema Visual        : 100% Absolute Dark Mode. Tidak menyediakan opsi Light Mode.
+- Palet Warna        : Latar belakang abu-abu sangat tua hampir hitam (#0b0c0e), 
+                       permukaan kartu/komponen (#161719), border halus (#222326), 
+                       dan aksen ungu/biru elektrik khas Linear (#5e6ad2).
+- Tipografi          : Menggunakan font premium sans-serif berpresisi tinggi dengan 
+                       kerning rapat (seperti Inter atau Geist Sans). Monospace 
+                       (seperti JetBrains Mono) digunakan untuk data teknis / harga.
+- Tata Letak (Grid)  : Menggunakan Bento Box layout dan grid simetris dengan border 
+                       halus (1px) di setiap sisi komponen.
+- Visual & Asset     : Menghindari penggunaan foto stok komersial yang ramai. Ruang 
+                       kosong wajib diisi dengan placeholder gambar yang elegan, 
+                       ikon kustom berserat tipis (Lucide Icons / Phosphor Icons), 
+                       serta struktur visual minimalis yang menonjolkan teks teknis.
+
+6. RANCANGAN SKEMA DATABASE (MYSQL)
+--------------------------------------------------------------------------------
+A. Tabel: users
+   - id (INT, PK, AI)
+   - s_account_prefix (VARCHAR) -> Menyimpan bagian depan email
+   - email (VARCHAR, UNIQUE) -> Gabungan otomatis prefix + @scount.com
+   - password (VARCHAR) -> Terenkripsi password_hash()
+   - role (ENUM: 'admin', 'user')
+   - created_at (DATETIME)
+
+B. Tabel: categories
+   - id (INT, PK, AI)
+   - parent_id (INT, NULL) -> Untuk mendukung sub-navigation dropdown
+   - name (VARCHAR)
+   - slug (VARCHAR)
+
+C. Tabel: products
+   - id (INT, PK, AI)
+   - category_id (INT, FK)
+   - name (VARCHAR)
+   - slug (VARCHAR)
+   - description (TEXT)
+   - price (DECIMAL)
+   - service_type (ENUM: 'fixed', 'custom_request')
+   - status (ENUM: 'active', 'inactive')
+
+D. Tabel: orders
+   - id (INT, PK, AI)
+   - user_id (INT, FK)
+   - product_id (INT, FK)
+   - order_status (ENUM: 'pending', 'processing', 'completed', 'cancelled')
+   - verification_code (VARCHAR, NULL)
+   - created_at (DATETIME)
+================================================================================
